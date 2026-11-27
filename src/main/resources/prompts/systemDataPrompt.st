@@ -15,7 +15,7 @@ For each trend you identify, respond with ONLY a JSON array (no markdown, no pre
         "mentionCount": 5,
         "trendScore": 0.85,
         "primaryPlatform": "REDDIT",
-        "relatedPostIds": ["ext_id_1, "ext_id_2""]
+        "relatedPostIds": ["ext_id_1", "ext_id_2"]
     }
 ]
 
