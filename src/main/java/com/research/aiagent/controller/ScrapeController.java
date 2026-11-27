@@ -26,16 +26,16 @@ public class ScrapeController {
     @PostMapping("/run")
     public ResponseEntity<Map<String, Object>> triggerFullCycle() {
 
-        final Map<Platform, Integer> scrapeResults = this.orchestrator.scrapeAll();
+      //  final Map<Platform, Integer> scrapeResults = this.orchestrator.scrapeAll();
 
         final LocalDateTime since = LocalDateTime.now().minusHours(6);
-        final List<ScrapedPost> posts = this.postRepository.findByScrapedAtAfterOrderByScoreDesc(since);
+        final List<ScrapedPost> posts = this.postRepository.findAllScrapedAtAfterByOrderByScoreDesc(since);
         TrendAnalysis analysis = null;
         if(!posts.isEmpty()) {
             analysis = this.analysisService.analyze(posts);
         }
 
-        return ResponseEntity.ok(Map.of("scrapeResults", scrapeResults,
+        return ResponseEntity.ok(Map.of("scrapeResults", posts.size(),
                                         "postsAnalyzed", posts.size(),
                                         "analysisId", analysis != null ? analysis.getId() : "none"));
 

@@ -15,51 +15,27 @@ import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class LlmAnalysisService {
 
-    private static final String SYSTEM_PROMPT = """
-            You are an AI research analyst specializing in technology trends and startup ideas.
-            
-            You will receive a batch of posts from Reddit, Hacker News, and Product Hunt.
-            
-            Analyze them and identify the top emerging trends, recurring topics, and notable signals.
-            
-            For each trend you identify, respond with ONLY a JSON array (no markdown, no preamble)
-            
-            [
-                {
-                    "topic": "Short topic name",
-                    "summary": "2-3 sentence summary of the trend",
-                    "reasoning": "Why this is significant and why it's trendnding now",
-                    "category": "One of: AI/ML, DevTools, SaaS, Infrastructure, Security, Web3, Hardware, Other",
-                    "mentionCount": 5,
-                    "trendScore": 0.85,
-                    "primaryPlatform": "REDDIT",
-                    "relatedPostIds": ["ext_id_1, "ext_id_2""]
-                }
-            ]
-            
-            Rules:
-            - Identify 5-10 trends maximum
-            - trendScore is 0.0 to 1.0 (1.0 = extremely strong signal)
-            - mentionCount = how many posts in this batch relate to this trend
-            - Only include trends mentioned in 2+ posts OR with very high engagement (score > 200)
-            - Focus on EMERGING trends, not well-established topics
-            - primaryPlatform = where the trend is strongest
-            """;
+    @Value("classpath:prompts/systemDataPrompt.st")
+    private Resource systemPrompt;
 
-//    private final ChatClient deepSeekWebClient;
     private final TrendAnalysisRepository analysisRepository;
     private final TrendTopicRepository topicRepository;
     private final ObjectMapper objectMapper;
@@ -69,9 +45,6 @@ public class LlmAnalysisService {
     @Qualifier("ollamaChatClientBuilder")
     ChatClient.Builder ollamaBuilder;
 
-    @Value("${spring.ai.ollama.chat.model}")
-    private String model;
-
     /**
      * Sends request to the LLM, and we get response from the LLM,
      * save the rsponse to the trend_analysis
@@ -80,15 +53,15 @@ public class LlmAnalysisService {
      */
     public TrendAnalysis analyze(final List<ScrapedPost> recentPosts) {
         
-        final String userPrompt = buildPrompt(recentPosts);
+        final String trendingPrompt = buildPrompt(recentPosts);
         String rawResponse = null;
 
         // we try 3-times to communicate with deepseek, llm
         for (int attempt = 1; attempt <= 3; attempt++) {
 
             try {
-                SystemMessage systemMessage = new SystemMessage(SYSTEM_PROMPT);
-                UserMessage userMessage = new UserMessage(userPrompt);
+                SystemMessage systemMessage = new SystemMessage(systemPrompt.getContentAsString(UTF_8));
+                UserMessage userMessage = new UserMessage(trendingPrompt);
                 Prompt prompt = new Prompt(List.of(systemMessage, userMessage));
 
                 rawResponse = this.chatAIService.askToDeepSeekAIWithStream(ollamaBuilder, prompt);
@@ -159,7 +132,7 @@ public class LlmAnalysisService {
             final JsonNode contentArray = root.path("content");
 
             if (!contentArray.isArray() || contentArray.isEmpty()) {
-                log.error("Unexpected Deekseek response structure: {}", rawResponse);
+                log.error("Unexpected DeekSeek response structure: {}", rawResponse);
                 return topics;
             }
 

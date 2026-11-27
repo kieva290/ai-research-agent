@@ -42,7 +42,7 @@ proxy:
 
 # Scraping config i.e. technology,artificial,MachineLearning,startups,SaaS
 scraping:
-  cron: "0 * * * * *"
+  cron: "0 0 */3 * * *"
   reddit:
     subreddits: technology
     posts-per-subreddit: 25
@@ -50,3 +50,6 @@ scraping:
     top-stories-count: 30
   producthunt:
     posts-count: 20
+
+server:
+  port: 9191

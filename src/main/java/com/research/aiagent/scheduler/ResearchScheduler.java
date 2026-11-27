@@ -37,7 +37,7 @@ public class ResearchScheduler {
 
         log.info("Scraping completed, Results: {}", recentPosts);
 
-        // we send recentPosts to DeepSeek AI, Ollama LLM for analysis
+        // we send recentPosts to DeepSeek AI LLM model for analysis, Ollama
         if (!recentPosts.isEmpty()) {
             this.analysisService.analyze(recentPosts);
             log.info("LLM analysis completed for {} posts", recentPosts.size());
