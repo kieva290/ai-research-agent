@@ -9,6 +9,9 @@ import com.research.aiagent.repository.TrendTopicRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.SystemMessage;
+import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -84,21 +87,12 @@ public class LlmAnalysisService {
         for (int attempt = 1; attempt <= 3; attempt++) {
 
             try {
-                // DeepSeek Message API: system in a top-level field, not inside messages
-                final Map<String, Object> requestBody = Map.of(
-                        "max_tokens", 4000,
-                        "system", SYSTEM_PROMPT,
-                        "messages", List.of(Map.of("role", "user", "content", userPrompt))
-                );
+                SystemMessage systemMessage = new SystemMessage(SYSTEM_PROMPT);
+                UserMessage userMessage = new UserMessage(userPrompt);
+                Prompt prompt = new Prompt(List.of(systemMessage, userMessage));
 
-//                rawResponse = this.deepSeekWebClient.post()
-//                        .uri("/v1")
-//                        .bodyValue(requestBody)
-//                        .retrieve()
-//                        .bodyToMono(String.class)
-//                        .block();
+                rawResponse = this.chatAIService.askToDeepSeekAIWithStream(ollamaBuilder, prompt);
 
-                rawResponse = this.chatAIService.askToDeepSeekAIWithStream(ollamaBuilder, SYSTEM_PROMPT, requestBody);
                 break;
             } catch(final Exception ex) {
                 log.warn("DeepSeek attempt {}/3 failed: {}", attempt, ex.getMessage());
@@ -152,7 +146,7 @@ public class LlmAnalysisService {
             }
             prompt.append("\n");
         }
-
+        log.info("<<<< buildPrompt input sent to LLM >>>> " + prompt);
         return prompt.toString();
 
     }
