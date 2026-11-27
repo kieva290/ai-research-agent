@@ -64,7 +64,7 @@ public class LlmAnalysisService {
                 UserMessage userMessage = new UserMessage(trendingPrompt);
                 Prompt prompt = new Prompt(List.of(systemMessage, userMessage));
 
-                rawResponse = this.chatAIService.askToDeepSeekAIWithStream(ollamaBuilder, prompt);
+                rawResponse = this.chatAIService.sendRequestToDeepSeekAI(ollamaBuilder, prompt);
 
                 break;
             } catch(final Exception ex) {

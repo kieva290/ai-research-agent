@@ -21,7 +21,7 @@ public class ChatAIService {
         return chatClientBuilderConfigurer.configure(builder);
     }
 
-    public String askToDeepSeekAIWithStream(ChatClient.Builder chatClient, Prompt prompt) {
+    public String sendRequestToDeepSeekAI(ChatClient.Builder chatClient, Prompt prompt) {
         return chatClient
                 .build()
                 .prompt(prompt)
