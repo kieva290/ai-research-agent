@@ -1,0 +1,34 @@
+Youtube videos links to the great architect "Ali Bouali" below:
+"https://www.youtube.com/@boualiali/videos/, https://www.youtube.com/watch?v=DfZaTDFt5W0"
+proxy seller: "https://proxy-seller.com/?gad_source=1"
+buy private Socks5 & HTTPS proxies,
+public data scrapping for ad verification, price monitoring, market research, SERP tracking, and AI data collection,
+buy fast proxies for business scaling and automation,
+-------
+https://www.reddit.com/r/technology/
+url to scrap technology subreddits, which should return a json format: "https://www.reddit.com/r/technology/hot.json?limit=200"
+subreddit dedicated to the news and discussions about the creation and use of technology,
+and its surrounding issues,
+the reason we scrap using thru proxy, is to avoid being detected as a robot,
+when scrapping Reddit, for example,
+---------------
+building effective agents:
+what are agents?
+"Agents" can be defined in several ways,
+some customers define agents as fully autonomous systems that operate independently over extended periods,
+using various tools to accomplish complex tasks,
+others use the term to describe more prescriptive implementations that follow predefined workflows,
+these are variations of "agentic systems", but draw an important architectural distinction btw workflows, and agents,
+"Wokrflows": are systems where LLMs and tools are orchestrated thru predefined code paths,
+"Agents": on the other hand, are systems where LLMs dynamically direct their own processes and tool usage,
+maintaining control over how the accomplish tasks,
+building block: the augmented LLM,
+the basic building block of agentic systems is an LLM enhanced with augmentations such as "Retrieval", "Tools",
+and "Memory",
+Workflow: Prompt chaining, decomposes a task into a sequence of steps, where each LLM call processes the output,
+of the previous one,
+you can add programmatic checks (i.e. gate) on any intermediate steps to ensure that the process is still on track,
+---------
+url's that show subreddits in json format:
+https://www.reddit.com/r/LocalLLaMA/.json
+https://www.reddit.com/r/technology/.json

@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: ai-research-agent
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/ai_research_agent
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database: postgresql
+
+# DeepSeek, Ollama config
+  ai:
+    ollama:
+      base-url: http://localhost:11434/
+      chat:
+        model: deepseek-r1:latest
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        host: localhost
+        port: 6334
+        collection-name: airesearch-agent
+    deepseek:
+      api-key: sk-56f82777ace54f9199d701051ead4ac9
+
+proxy:
+  host: res.proxy-seller.com
+  port: 10000
+  username: 000
+  password: 000
+  user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+# Scraping config i.e. technology,artificial,MachineLearning,startups,SaaS
+scraping:
+  cron: "0 * * * * *"
+  reddit:
+    subreddits: technology
+    posts-per-subreddit: 25
+  hackernews:
+    top-stories-count: 30
+  producthunt:
+    posts-count: 20
