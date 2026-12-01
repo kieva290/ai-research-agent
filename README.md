@@ -10,6 +10,11 @@ and surface emerging trends, startup ideas, and technology signals,
 
 follow this link to install Docker Desktop [official Docker documentation](https://docs.docker.com/engine/install/)
 
+```bash  
+docker compose up -d
+``` 
+to startup the Postgres database container
+
 ## Overview
 
 This application is built using Spring Boot, Spring Ai, Ollama, DeepSeek,
