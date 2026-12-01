@@ -122,31 +122,20 @@ public class LlmAnalysisService {
     }
 
     private List<TrendTopic> parseTopics(String rawResponse, TrendAnalysis analysis) {
-        final List<TrendTopic> topics = new ArrayList<>();
-        try {
-            final JsonNode root = this.objectMapper.readTree(rawResponse);
 
-            final JsonNode contentArray = root.path("content");
+        final List<TrendTopic> topics = new ArrayList<>();
+
+        try {
+            final JsonNode contentArray = this.objectMapper.readTree(rawResponse);
 
             if (!contentArray.isArray() || contentArray.isEmpty()) {
                 log.error("Unexpected DeekSeek response structure: {}", rawResponse);
                 return topics;
             }
 
-            String content = contentArray.get(0).path("text").asText("").strip();
+            log.info("Successful Response from DeepSeek AI: {}", rawResponse);
 
-            if (content.startsWith("```")) {
-                content = content.replaceFirst("^```[a-zA-Z]*\\n", "");
-                content = content.replaceFirst("^```$\\n", "").strip();
-            }
-
-            final JsonNode trendsArray = this.objectMapper.readTree(content);
-
-            if (!trendsArray.isArray()) {
-                return topics;
-            }
-
-            for (final JsonNode trend : trendsArray) {
+            for (final JsonNode trend : contentArray) {
 
                 try {
                     final Platform platform = parsePlatform(trend.path("primaryPlatform").asText(""));

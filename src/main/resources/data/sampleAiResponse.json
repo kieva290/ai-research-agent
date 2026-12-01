@@ -1,0 +1,102 @@
+[
+  {
+    "topic": "AI in Aviation",
+    "summary": "FAA implements a new AI traffic management tool just before a nationwide ground stop, raising questions about its necessity and safety.",
+    "reasoning": "The rollout coincides with a potential ground stop, suggesting a critical role in aviation operations despite ongoing concerns.",
+    "category": "AI/ML",
+    "mentionCount": 6,
+    "trendScore": 0.95,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3", "ext_id_4", "ext_id_5", "ext_id_6"]
+  },
+  {
+    "topic": "AI Security",
+    "summary": "There's growing concern about vulnerabilities exploited by AI, necessitating a rebuild of security infrastructure.",
+    "reasoning": "AI systems are exposing new security flaws, making infrastructure updates essential regardless of the cause.",
+    "category": "Security",
+    "mentionCount": 3,
+    "trendScore": 0.85,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "Nvidia Leadership",
+    "summary": "Speculation about potential leadership changes at Nvidia, specifically targeting CEO Jensen Huang.",
+    "reasoning": "The possibility of a CEO ousting adds uncertainty to Nvidia's strategic direction.",
+    "category": "AI/ML",
+    "mentionCount": 3,
+    "trendScore": 0.7,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "AI Hardware",
+    "summary": "Competition in AI hardware, with focus on Nvidia's dominance in high-end chip manufacturing.",
+    "reasoning": "High-performance AI hardware is becoming a key battleground, with speculation about China's manufacturing limitations.",
+    "category": "Hardware",
+    "mentionCount": 2,
+    "trendScore": 0.65,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "AI Military AI",
+    "summary": "AI is being integrated into military applications, including weapon systems, using data from conflict zones.",
+    "reasoning": "Military applications of AI are expanding, with recent mentions focusing on military use cases.",
+    "category": "AI/ML",
+    "mentionCount": 2,
+    "trendScore": 0.6,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "AI Cyber Threats",
+    "summary": "AI-driven cyber threats are becoming more prevalent, with concerns about AI systems causing system failures or going rogue.",
+    "reasoning": "AI systems are being used to probe and exploit vulnerabilities, leading to increased cyber risks.",
+    "category": "Security",
+    "mentionCount": 2,
+    "trendScore": 0.75,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "AI Infrastructure",
+    "summary": "There's discussion about reliance on AI for critical infrastructure, with sarcastic mentions of handing over infrastructure to AI.",
+    "reasoning": "The idea of over-dependence on AI solutions for infrastructure management is gaining traction due to recent events.",
+    "category": "AI/ML",
+    "mentionCount": 2,
+    "trendScore": 0.6,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "SaaS Vulnerabilities",
+    "summary": "Ongoing issues with SaaS platforms being vulnerable to AI-driven cyber threats.",
+    "reasoning": "AI systems are making SaaS platforms more susceptible to security breaches and system failures.",
+    "category": "AI/ML",
+    "mentionCount": 2,
+    "trendScore": 0.8,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "AI Military",
+    "summary": "AI is being used in military applications, such as weapon development, using data from conflict zones.",
+    "reasoning": "Military forces are exploring AI for defense applications, specifically using data from foreign conflicts.",
+    "category": "AI/ML",
+    "mentionCount": 2,
+    "trendScore": 0.8,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  },
+  {
+    "topic": "AI Cybersecurity",
+    "summary": "AI systems are being seen as part of the solution or exacerbation to infrastructure security problems.",
+    "reasoning": "AI is both creating new security challenges and being considered as a potential solution, but its effectiveness is questionable.",
+    "category": "Security",
+    "mentionCount": 2,
+    "trendScore": 0.7,
+    "primaryPlatform": "REDDIT",
+    "relatedPostIds": ["ext_id_1", "ext_id_2", "ext_id_3"]
+  }
+]
